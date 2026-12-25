@@ -41,9 +41,11 @@ export function computeStrikeRate(runs, balls) {
 export function normalizeBallRow(row) {
   if (!row) return null;
   const overNumber = row.over_number ?? row.over ?? 1;
-  const legalBallInOver = row.legal_ball_in_over ?? row.ball_in_over ?? 0;
-  const isLegal = Boolean(row.is_legal);
-  const overDisplay = row.overs_display || formatOvers(row.total_legal_balls);
+  const legalBallInOver =
+    row.legal_ball_in_over ?? row.legalBallInOver ?? row.ball_in_over ?? row.ballInOver ?? 0;
+  const isLegal = row.is_legal !== undefined ? Boolean(row.is_legal) : Boolean(row.isLegal);
+  const totalLegalBalls = Number(row.total_legal_balls ?? row.totalLegalBalls ?? 0);
+  const overDisplay = row.overs_display || row.overs || formatOvers(totalLegalBalls);
   return {
     id: row.id,
     matchId: row.match_id ?? row.matchId,
@@ -62,14 +64,14 @@ export function normalizeBallRow(row) {
     extras: Number(row.extras ?? 0),
     extraType: row.extra_type ?? row.extraType ?? null,
     totalRuns: Number(row.total_runs ?? row.totalRuns ?? 0),
-    isWicket: Boolean(row.is_wicket ?? row.isWicket),
+    isWicket: row.is_wicket !== undefined ? Boolean(row.is_wicket) : Boolean(row.isWicket),
     wicketKind: row.wicket_kind ?? row.wicketKind ?? null,
     playerOut: row.player_out ?? row.playerOut ?? null,
     commentary: row.commentary ?? null,
     eventCode: row.event_code ?? row.eventCode ?? '0',
     totalTeamRuns: Number(row.total_team_runs ?? row.totalTeamRuns ?? 0),
     totalWickets: Number(row.total_wickets ?? row.totalWickets ?? 0),
-    totalLegalBalls: Number(row.total_legal_balls ?? row.totalLegalBalls ?? 0),
+    totalLegalBalls,
     overs: overDisplay,
     createdAt: row.created_at ?? row.createdAt,
   };

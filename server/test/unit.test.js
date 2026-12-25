@@ -212,3 +212,35 @@ test('numeric grounding guard rejects invented numbers', () => {
     false
   );
 });
+
+test('normalizeBallRow is idempotent on already-normalized camelCase balls', () => {
+  const camelBalls = Array.from({ length: 6 }, (_, i) => ({
+    seq: i + 1,
+    innings: 1,
+    over: 1,
+    ballInOver: i + 1,
+    legalBallInOver: i + 1,
+    isLegal: true,
+    batter: 'A1',
+    nonStriker: 'A2',
+    bowler: 'B6',
+    runsBat: 2,
+    extras: 0,
+    totalRuns: 2,
+    isWicket: false,
+    eventCode: '2',
+    totalTeamRuns: (i + 1) * 2,
+    totalWickets: 0,
+    totalLegalBalls: i + 1,
+    overs: `0.${i + 1}`,
+  }));
+
+  const sb = computeScoreboard(MOCK_MATCH, camelBalls);
+  assert.equal(sb.runs, 12);
+  assert.equal(sb.legalBalls, 6);
+  assert.equal(sb.overs, '1.0');
+  assert.equal(sb.runRate, 12);
+  assert.equal(sb.completedOvers, 1);
+  assert.equal(sb.currentOver, 2);
+  assert.notEqual(sb.currentBowler.name, 'B6');
+});
