@@ -1,0 +1,33 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "description": "Krikbuzz Live - real-time cricket match centre with AI commentary, grounded Q&A, predictions, chat moderation, and offline PWA.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server/src/index.js",
+    "dev:client": "vite --config client/vite.config.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/src/index.js",
+    "test": "npm run test:unit && npm run test:contract",
+    "test:unit": "node --test server/test/unit.test.js",
+    "test:contract": "node --test server/test/contract.test.js",
+    "test:load": "node server/test/load.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2",
+    "lucide-react": "^0.474.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.11"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
