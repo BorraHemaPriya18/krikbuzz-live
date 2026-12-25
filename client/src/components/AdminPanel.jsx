@@ -19,7 +19,7 @@ export default function AdminPanel({ matchId, onNotice }) {
 
   return (
     <div className="admin-bar" aria-label="Admin simulation controls">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 800, color: '#c7d2fe' }}>
+      <div className="admin-title">
         <Shield size={15} /> Admin Controls · {matchId}
       </div>
       <div className="admin-actions">

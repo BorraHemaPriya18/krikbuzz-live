@@ -65,17 +65,19 @@ export default function Predictions({
       <div className="card">
         <div className="card-header">
           <h3 className="card-title">
-            <Target size={15} style={{ color: '#10b981' }} /> Over Runs Prediction
+            <Target size={15} style={{ color: 'var(--emerald)' }} /> Over Runs Prediction
           </h3>
-          <span className="badge badge-cycle">10 exact · 3 adjacent</span>
+          <span className="badge badge-cycle">10 / 3 / 0 pts</span>
         </div>
         <div className="card-body">
           {!nextOver || scoreboard?.status === 'completed' ? (
             <div className="feedback info" style={{ marginTop: 0 }}>
-              <Lock size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-              {scoreboard?.status === 'completed'
-                ? 'Match completed. Predictions reopen when the next match cycle starts.'
-                : 'Final over of this innings is underway — predictions locked until next innings.'}
+              <Lock size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+              <span>
+                {scoreboard?.status === 'completed'
+                  ? 'Match completed. Predictions reopen when the next match cycle starts.'
+                  : 'Final over of this innings is underway — predictions locked until next innings.'}
+              </span>
             </div>
           ) : (
             <>
@@ -88,9 +90,11 @@ export default function Predictions({
 
               {existingForNext ? (
                 <div className="feedback success">
-                  <CheckCircle2 size={14} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                  You picked <strong>{existingForNext.bucket}</strong> runs for Over {nextOver}.
-                  Scoring fires when the over finishes.
+                  <CheckCircle2 size={15} style={{ flexShrink: 0, marginTop: 1 }} />
+                  <span>
+                    You picked <strong>{existingForNext.bucket}</strong> runs for Over {nextOver}.
+                    Scoring fires when the over finishes.
+                  </span>
                 </div>
               ) : (
                 <>
@@ -127,15 +131,35 @@ export default function Predictions({
             </>
           )}
 
+          {scoreboard?.oversPerInnings && scoreboard.oversPerInnings <= 10 && (
+            <div className="over-status-strip" aria-label="Over lock status">
+              {Array.from({ length: scoreboard.oversPerInnings }, (_, i) => i + 1).map((ov) => {
+                const locked = scoreboard.startedOvers?.includes(ov);
+                const picked = myPredictions.find(
+                  (p) =>
+                    p.cycle === currentCycle &&
+                    p.innings === currentInnings &&
+                    p.over === ov
+                );
+                const cls = picked ? 'over-chip picked' : locked ? 'over-chip' : 'over-chip open';
+                return (
+                  <span key={ov} className={cls}>
+                    Ov {ov}: {picked ? picked.bucket : locked ? 'Locked' : 'Open'}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
           {feedback && (
             <div className={`feedback ${feedback.type}`} role="status">
-              {feedback.text}
+              <span>{feedback.text}</span>
             </div>
           )}
 
           {user && myPredictions.length > 0 && (
             <div style={{ marginTop: 14 }}>
-              <h4 style={{ margin: '0 0 4px', fontSize: 11, textTransform: 'uppercase', color: '#94a3b8' }}>
+              <h4 className="section-subhead">
                 Your Predictions
               </h4>
               <div className="pred-list">
@@ -154,13 +178,8 @@ export default function Predictions({
                             ? 'badge-live'
                             : p.points === 3
                             ? 'badge-cycle'
-                            : ''
+                            : 'badge-miss'
                         }`}
-                        style={
-                          p.points === 0
-                            ? { background: 'rgba(244,63,94,0.15)', color: '#fda4af' }
-                            : undefined
-                        }
                       >
                         {p.actualRuns} runs · +{p.points} pts
                       </span>
@@ -178,9 +197,11 @@ export default function Predictions({
       <div className="card">
         <div className="card-header">
           <h3 className="card-title">
-            <Trophy size={15} style={{ color: '#f59e0b' }} /> Live Leaderboard
+            <Trophy size={15} style={{ color: 'var(--amber)' }} /> Live Leaderboard
           </h3>
-          <span className="badge badge-cycle mono">{leaderboard.length} fans</span>
+          <span className="badge badge-cycle mono">
+            {leaderboard.length} {leaderboard.length === 1 ? 'fan' : 'fans'}
+          </span>
         </div>
         <div className="card-body">
           {leaderboard.length === 0 ? (
@@ -202,23 +223,19 @@ export default function Predictions({
                   {leaderboard.map((row) => (
                     <tr
                       key={row.userId}
-                      style={
-                        user && row.userId === user.id
-                          ? { background: 'rgba(16, 185, 129, 0.09)' }
-                          : undefined
-                      }
+                      className={user && row.userId === user.id ? 'row-me' : undefined}
                     >
-                      <td className="mono" style={{ fontWeight: 800, color: row.rank === 1 ? '#fcd34d' : undefined }}>
+                      <td className={`mono ${row.rank === 1 ? 'rank-gold' : ''}`} style={{ fontWeight: 800 }}>
                         {row.rank}
                       </td>
                       <td>
                         <strong>{row.name}</strong>
                         <span className="sub-dismissal">
-                          {row.predictionsCount} picks · {row.adjacentHits} adj
+                          {row.predictionsCount} {row.predictionsCount === 1 ? 'pick' : 'picks'} · {row.adjacentHits} adj
                         </span>
                       </td>
                       <td className="num">{row.exactHits}</td>
-                      <td className="num" style={{ fontWeight: 900, color: '#34d399' }}>
+                      <td className="num pts-val">
                         {row.points}
                       </td>
                     </tr>

@@ -9,7 +9,7 @@ export default function BallFeed({ balls, summaries = [] }) {
     <div className="card">
       <div className="card-header">
         <h3 className="card-title">
-          <Radio size={15} style={{ color: '#10b981' }} /> Ball-by-Ball Commentary
+          <Radio size={15} style={{ color: 'var(--emerald)' }} /> Ball-by-Ball Commentary
         </h3>
         <span className="badge badge-cycle mono">{ordered.length} balls</span>
       </div>

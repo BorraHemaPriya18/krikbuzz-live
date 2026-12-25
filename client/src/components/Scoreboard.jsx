@@ -77,7 +77,7 @@ export default function Scoreboard({ scoreboard, teamColors = {} }) {
           {scoreboard.requiredRunRate !== null && scoreboard.status !== 'completed' && (
             <div className="rate-box">
               <div className="rate-label">RRR</div>
-              <div className="rate-val" style={{ color: '#38bdf8' }}>
+              <div className="rate-val rrr">
                 {Number(scoreboard.requiredRunRate).toFixed(2)}
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function Scoreboard({ scoreboard, teamColors = {} }) {
           {scoreboard.target !== null && (
             <div className="rate-box">
               <div className="rate-label">Target</div>
-              <div className="rate-val" style={{ color: '#fcd34d' }}>
+              <div className="rate-val target">
                 {scoreboard.target}
               </div>
             </div>
@@ -180,7 +180,7 @@ export default function Scoreboard({ scoreboard, teamColors = {} }) {
                 <div className={`over-bar-fill ${cls}`} style={{ height: `${pct}%` }} />
                 <span className="over-bar-label">
                   O{ov.over}
-                  {ov.wickets > 0 ? <Flame size={8} style={{ color: '#fb7185', marginLeft: 1 }} /> : null}
+                  {ov.wickets > 0 ? <Flame size={9} style={{ color: 'var(--rose-text)', marginLeft: 1 }} /> : null}
                 </span>
               </div>
             );

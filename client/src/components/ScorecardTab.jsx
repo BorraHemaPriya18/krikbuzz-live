@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ClipboardList } from 'lucide-react';
 
 export default function ScorecardTab({ scoreboard }) {
   const [viewInn, setViewInn] = useState(scoreboard?.currentInnings || 1);
+
+  useEffect(() => {
+    setViewInn(scoreboard?.currentInnings || 1);
+  }, [scoreboard?.matchId, scoreboard?.cycle, scoreboard?.currentInnings]);
 
   if (!scoreboard) return <div className="skeleton" />;
 
@@ -12,7 +16,7 @@ export default function ScorecardTab({ scoreboard }) {
     <div className="card">
       <div className="card-header">
         <h3 className="card-title">
-          <ClipboardList size={15} style={{ color: '#38bdf8' }} /> Full Scorecard
+          <ClipboardList size={15} style={{ color: 'var(--sky)' }} /> Full Scorecard
         </h3>
         <div style={{ display: 'flex', gap: 6 }}>
           {scoreboard.innings.map((inn) => (
@@ -84,7 +88,7 @@ export default function ScorecardTab({ scoreboard }) {
           {innings.extras.noBalls}, b {innings.extras.byes}, lb {innings.extras.legByes})
         </div>
 
-        <h4 style={{ margin: '10px 0 6px', fontSize: 12, textTransform: 'uppercase', color: '#94a3b8' }}>
+        <h4 className="section-subhead">
           Bowling — {innings.bowlingTeam}
         </h4>
         <div className="table-wrap">
@@ -124,7 +128,7 @@ export default function ScorecardTab({ scoreboard }) {
 
         {innings.fallOfWickets.length > 0 && (
           <div style={{ marginTop: 14 }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: 12, textTransform: 'uppercase', color: '#94a3b8' }}>
+            <h4 className="section-subhead">
               Fall of Wickets
             </h4>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

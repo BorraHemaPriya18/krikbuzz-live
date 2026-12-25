@@ -7,8 +7,10 @@ import {
   LogIn,
   LogOut,
   MessageSquare,
+  Moon,
   Radio,
   Sparkles,
+  Sun,
   Target,
   WifiOff,
   Zap,
@@ -51,6 +53,13 @@ export default function App() {
   const [error, setError] = useState('');
   const [isOfflineData, setIsOfflineData] = useState(false);
   const [alertBanner, setAlertBanner] = useState(null); // { kind: 'wicket'|'six'|'four'|'info', text }
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('krikbuzz_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [notifEnabled, setNotifEnabled] = useState(() => {
     try {
       return localStorage.getItem('krikbuzz_wicket_notifs') === '1';
@@ -87,6 +96,27 @@ export default function App() {
       }
     }
   }, []);
+
+  // Sync theme attribute & browser chrome color
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#070b14' : '#ffffff');
+    try {
+      localStorage.setItem('krikbuzz_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
+  // Live score in browser tab title
+  useEffect(() => {
+    if (!scoreboard) {
+      document.title = 'Krikbuzz Live — Real-Time Cricket Match Centre';
+      return;
+    }
+    document.title = `${scoreboard.battingTeamShort} ${scoreboard.runs}/${scoreboard.wickets} (${scoreboard.overs}) — Krikbuzz Live`;
+  }, [scoreboard]);
 
   // Load initial match list & hydrate selected match (with offline snapshot fallback)
   const loadMatchData = useCallback(async (targetId, activeUser) => {
@@ -384,6 +414,16 @@ export default function App() {
 
             <button
               type="button"
+              className="icon-btn"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+            >
+              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+            </button>
+
+            <button
+              type="button"
               className={`icon-btn ${notifEnabled ? 'active' : ''}`}
               onClick={handleToggleNotifs}
               aria-label={notifEnabled ? 'Disable wicket notifications' : 'Enable wicket notifications'}
@@ -437,7 +477,14 @@ export default function App() {
                 role="tab"
                 aria-selected={m.id === matchId}
                 className={`match-chip ${m.id === matchId ? 'selected' : ''}`}
-                onClick={() => setMatchId(m.id)}
+                onClick={() => {
+                  if (m.id !== matchId) {
+                    setAlertBanner(null);
+                    setBalls([]);
+                    setSummaries([]);
+                    setMatchId(m.id);
+                  }
+                }}
               >
                 <div>
                   <div className="match-chip-title">{m.title}</div>

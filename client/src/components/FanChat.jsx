@@ -13,8 +13,19 @@ function formatTime(iso) {
 export default function FanChat({ matchId, messages, user, onRequireAuth, onMessageSent }) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
+  const [remaining, setRemaining] = useState(5);
   const [feedback, setFeedback] = useState(null);
   const endRef = useRef(null);
+  const sentTimesRef = useRef([]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const cutoff = Date.now() - 10_000;
+      sentTimesRef.current = sentTimesRef.current.filter((t) => t > cutoff);
+      setRemaining(Math.max(0, 5 - sentTimesRef.current.length));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -34,14 +45,21 @@ export default function FanChat({ matchId, messages, user, onRequireAuth, onMess
     try {
       const res = await api.sendChat(matchId, clean);
       setText('');
+      sentTimesRef.current.push(Date.now());
+      if (typeof res.remainingInWindow === 'number') {
+        setRemaining(res.remainingInWindow);
+      }
       onMessageSent(res.message);
     } catch (err) {
       if (err.status === 422) {
+        sentTimesRef.current.push(Date.now());
+        setRemaining(Math.max(0, 5 - sentTimesRef.current.length));
         setFeedback({
           type: 'error',
           text: `Blocked by AI Moderation: ${err.data?.reason || 'Please keep the chat respectful.'}`,
         });
       } else if (err.status === 429) {
+        setRemaining(0);
         setFeedback({ type: 'error', text: err.message });
       } else {
         setFeedback({ type: 'error', text: err.message });
@@ -55,7 +73,7 @@ export default function FanChat({ matchId, messages, user, onRequireAuth, onMess
     <div className="card">
       <div className="card-header">
         <h3 className="card-title">
-          <MessageSquare size={15} style={{ color: '#38bdf8' }} /> Fan Chat
+          <MessageSquare size={15} style={{ color: 'var(--sky)' }} /> Fan Chat
         </h3>
         <span className="badge badge-cycle">5 msgs / 10s · AI moderated</span>
       </div>
@@ -111,10 +129,15 @@ export default function FanChat({ matchId, messages, user, onRequireAuth, onMess
           </button>
         </form>
 
+        <div className="chat-meta-row">
+          <span>{text.length}/300 chars</span>
+          <span>Window quota: {remaining}/5</span>
+        </div>
+
         {feedback && (
           <div className={`feedback ${feedback.type}`} role="alert">
-            <ShieldAlert size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-            {feedback.text}
+            <ShieldAlert size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+            <span>{feedback.text}</span>
           </div>
         )}
       </div>

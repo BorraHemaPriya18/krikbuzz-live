@@ -138,7 +138,7 @@ export default function AskMatch({ matchId }) {
     <div className="card">
       <div className="card-header">
         <h3 className="card-title">
-          <Sparkles size={15} style={{ color: '#38bdf8' }} /> Ask the Match
+          <Sparkles size={15} style={{ color: 'var(--sky)' }} /> Ask the Match
         </h3>
         <button
           type="button"
@@ -181,7 +181,7 @@ export default function AskMatch({ matchId }) {
                 <span className="chat-author">
                   {item.role === 'user' ? 'You' : (
                     <>
-                      <ShieldCheck size={12} style={{ color: item.refused ? '#fbbf24' : '#38bdf8' }} />
+                      <ShieldCheck size={12} style={{ color: item.refused ? 'var(--amber-text)' : 'var(--sky-text)' }} />
                       Krikbuzz AI
                     </>
                   )}

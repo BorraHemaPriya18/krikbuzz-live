@@ -126,7 +126,7 @@ export default function AuthModal({ onClose, onAuthenticated }) {
         </form>
 
         <div className="helper-creds">
-          <strong style={{ color: '#cbd5e1' }}>Demo Accounts</strong>
+          <strong>Demo Accounts</strong>
           <span>Fan: <code>fan@krikbuzz.live</code> / <code>Fan@123</code></span>
           <span>Admin: <code>admin@krikbuzz.live</code> / <code>Admin@123</code></span>
         </div>
