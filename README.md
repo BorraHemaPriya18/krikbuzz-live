@@ -82,6 +82,20 @@ You can also create new fan accounts via **Sign Up** (`POST /api/auth/signup`), 
 | `POST /api/matches/:id/ask` | Public / Bearer | `{ question }` → `{ answer, grounded, refused, sources }` |
 | `POST /api/matches/:id/simulate` | Admin only | `401` unauthenticated, `403` fan, `200` admin (`step`, `pause`, `resume`, `reset`) |
 
+## Deployment
+
+This repo includes ready-to-use manifests for long-running hosts that support WebSockets and the continuous demo ball simulator:
+
+- **Render (`render.yaml` + `Dockerfile`):** Push to GitHub → New **Blueprint** → select repo (free tier, auto-generates `JWT_SECRET`, health check at `/api/health`).
+- **Railway (`railway.json` + `Dockerfile`):** Push to GitHub → New Project → **Deploy from GitHub Repo** (set `JWT_SECRET` in Variables).
+- **Docker:**
+  ```bash
+  docker build -t krikbuzz-live .
+  docker run -p 4000:4000 -e JWT_SECRET=change-me krikbuzz-live
+  ```
+
+> **Note:** Serverless hosts (like Vercel Functions) are not recommended for the backend because they do not support long-lived `/ws` connections, the `2.5s` simulator loop, or persistent SQLite WAL files.
+
 ## Running Tests
 
 ```bash

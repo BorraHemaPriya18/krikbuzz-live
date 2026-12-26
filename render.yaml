@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /app/data/krikbuzz.db
+      - key: DEMO_BALL_INTERVAL_MS
+        value: 2500
+      - key: ENABLE_SIMULATOR
+        value: "true"
+      - key: DEMO_OVERS_PER_INNINGS
+        value: 6
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      # Optional: add in Render Dashboard for live LLM commentary/Q&A/moderation
+      # - key: GEMINI_API_KEY
+      #   sync: false
+      # Optional: add in Render Dashboard for 2-instance Redis pub/sub scaling (G1)
+      # - key: REDIS_URL
+      #   sync: false
