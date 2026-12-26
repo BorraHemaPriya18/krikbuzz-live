@@ -11,7 +11,7 @@ RUN npm run build
 FROM node:24-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-ENV PORT=4000
+ENV PORT=10000
 ENV HOST=0.0.0.0
 ENV DB_PATH=/app/data/krikbuzz.db
 
