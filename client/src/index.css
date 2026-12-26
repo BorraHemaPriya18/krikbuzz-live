@@ -1575,33 +1575,6 @@ select {
   margin-top: 6px;
 }
 
-.helper-creds {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 13px;
-  padding: 11px 12px;
-  border-radius: 11px;
-  background: var(--bg-inset);
-  border: 1px dashed var(--border-strong);
-  font-size: 11.5px;
-  color: var(--text-secondary);
-}
-
-.helper-creds strong {
-  color: var(--text-primary);
-}
-
-.helper-creds code {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  padding: 1px 5px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--emerald-text);
-}
-
 .rank-gold {
   color: var(--amber-text);
 }

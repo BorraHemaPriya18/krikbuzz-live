@@ -124,12 +124,6 @@ export default function AuthModal({ onClose, onAuthenticated }) {
             {loading ? 'Please wait…' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
-
-        <div className="helper-creds">
-          <strong>Demo Accounts</strong>
-          <span>Fan: <code>fan@krikbuzz.live</code> / <code>Fan@123</code></span>
-          <span>Admin: <code>admin@krikbuzz.live</code> / <code>Admin@123</code></span>
-        </div>
       </div>
     </div>
   );
